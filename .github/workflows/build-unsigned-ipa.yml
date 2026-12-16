@@ -18,19 +18,20 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer || xcode-select -p
 
-      - name: Cache Homebrew downloads
+      - name: Cache installed XcodeGen
         uses: actions/cache@v4
         with:
-          path: ~/Library/Caches/Homebrew
-          key: macos-15-xcodegen-v1
+          path: |
+            /usr/local/Cellar/xcodegen
+            /usr/local/bin/xcodegen
+          key: macos-15-xcodegen-2.49.1
 
-      - name: Install XcodeGen if needed
+      - name: Install XcodeGen if cache is empty
         run: |
           if ! command -v xcodegen >/dev/null 2>&1; then
             brew install --quiet xcodegen
-          else
-            xcodegen --version
           fi
+          xcodegen --version
 
       - name: Generate Xcode project
         run: xcodegen generate
