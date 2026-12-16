@@ -749,12 +749,16 @@ struct PhoneLinksSection: View {
 /// How long this build's signature still lasts (refreshed in the sideloading tool, or tools/reinstall-ios.sh for own builds).
 struct SigningSection: View {
     @State private var expiry: Date? = Signing.expiry
+    @State private var checkedAt: Date?
+    @State private var readFailed = false
 
     private var days: Int? { expiry.map { Signing.daysLeft(until: $0) } }
 
     private func refreshExpiry() {
-        // Re-read the embedded provisioning profile when the user asks.
-        expiry = Signing.expiry
+        let latestExpiry = Signing.expiry
+        expiry = latestExpiry
+        checkedAt = Date()
+        readFailed = latestExpiry == nil
     }
 
     var body: some View {
@@ -769,6 +773,17 @@ struct SigningSection: View {
                 }
             } else {
                 LabeledContent("App expires", value: String(localized: "Unavailable"))
+            }
+
+            if let checkedAt {
+                LabeledContent("Last checked") {
+                    Text(checkedAt.formatted(date: .omitted, time: .shortened))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if readFailed {
+                Text("Could not read the embedded signing profile.")
+                    .font(.footnote).foregroundStyle(.red)
             }
 
             Button(action: refreshExpiry) {
