@@ -25,6 +25,9 @@ jobs:
       - name: Resolve Swift packages
         run: xcodebuild -resolvePackageDependencies -project Tether.xcodeproj -scheme Tether
 
+      - name: Allow Swift macros in CI
+        run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+
       - name: Build unsigned app
         run: |
           set -o pipefail
