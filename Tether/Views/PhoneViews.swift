@@ -70,8 +70,8 @@ struct RecentsView: View {
             .sheet(isPresented: Binding(get: { addingContactNumber != nil }, set: { if !$0 { addingContactNumber = nil } })) {
                 if let number = addingContactNumber {
                     AddContactView(initialPhone: number)
-                        .environment(\\.appModel, AppModel.shared)
-                        .environment(\\.router, Router.shared)
+                        .environment(\.appModel, AppModel.shared)
+                        .environment(\.router, Router.shared)
                 }
             }
             .accessibilityIdentifier("recents.list")
