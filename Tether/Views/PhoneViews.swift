@@ -8,6 +8,7 @@ struct RecentsView: View {
     @State private var search = ""
     @State private var blocking: String?
     @State private var clearing = false
+    @State private var addingContactNumber: String?
 
     /// Calls back on the SIM the call used (as Phone does); an entry without one goes by Link › SIM for calls.
     private func callBack(_ e: CallEntry) {
@@ -54,6 +55,9 @@ struct RecentsView: View {
                     Button { callBack(e) } label: { Label("Call", systemImage: "phone") }
                     Button { message(e.num) } label: { Label("Message", systemImage: "message") }
                     Button { UIPasteboard.general.string = e.num } label: { Label("Copy", systemImage: "doc.on.doc") }
+                    if model.name(for: e.num) == nil {
+                        Button { addingContactNumber = e.num } label: { Label("Add Contact", systemImage: "person.badge.plus") }
+                    }
                     if model.isBlocked(e.num) {
                         Button { model.setBlocked(e.num, false) } label: { Label("Unblock this Caller", systemImage: "hand.raised.slash") }
                     } else {
@@ -63,6 +67,13 @@ struct RecentsView: View {
                 }
             }
             .listStyle(.plain)
+            .sheet(isPresented: Binding(get: { addingContactNumber != nil }, set: { if !$0 { addingContactNumber = nil } })) {
+                if let number = addingContactNumber {
+                    AddContactView(initialPhone: number)
+                        .environment(\\.appModel, AppModel.shared)
+                        .environment(\\.router, Router.shared)
+                }
+            }
             .accessibilityIdentifier("recents.list")
             .scrollDismissesKeyboard(.immediately)
             .refreshable { model.requestSync() }
