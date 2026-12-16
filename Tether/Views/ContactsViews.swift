@@ -206,6 +206,10 @@ struct AddContactView: View {
     @State private var type = "mobile"
     @State private var email = ""
 
+    init(initialPhone: String = "") {
+        _phone = State(initialValue: initialPhone)
+    }
+
     var body: some View { WithPerceptionTracking { bodyContent } }
 
     @ViewBuilder private var bodyContent: some View {
