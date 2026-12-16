@@ -90,7 +90,7 @@ final class AppEvents: @unchecked Sendable {
         return "Simulator"
         #else
         if Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision") != nil {
-            if let e = Signing.expiry { return "sideloaded, signature runs out \(ProblemReport.dateText(e, timeZone: .current)) (\(Signing.daysLeft ?? 0) days)" }
+            if let e = Signing.expiry { return "sideloaded, signature runs out \(ProblemReport.dateText(e, timeZone: .current)) (\(Signing.daysLeft(until: e)) days)" }
             return "sideloaded"
         }
         return "no embedded profile (App Store, TestFlight or TrollStore)"
