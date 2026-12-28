@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-ios:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
     steps:
@@ -20,15 +20,7 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer || xcode-select -p
 
-      - name: Cache installed XcodeGen
-        uses: actions/cache@v4
-        with:
-          path: |
-            /usr/local/Cellar/xcodegen
-            /usr/local/bin/xcodegen
-          key: macos-15-xcodegen-2.49.1
-
-      - name: Install XcodeGen if cache is empty
+      - name: Install XcodeGen
         run: |
           if ! command -v xcodegen >/dev/null 2>&1; then
             brew install --quiet xcodegen
