@@ -2,6 +2,8 @@ name: Build unsigned iOS IPA
 
 on:
   workflow_dispatch:
+  push:
+    branches: ['1.3.9']
 
 permissions:
   contents: read
